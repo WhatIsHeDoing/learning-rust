@@ -1,5 +1,8 @@
 use std::{cmp::Ordering, io};
 
+// Teaching enum from Rust by Example: `main` builds only `Click`, but the other
+// variants stay so the `match` in `enums` shows every shape a variant can take.
+#[allow(dead_code)]
 pub enum WebEvent {
     Click { x: i64, y: i64 },
     KeyPress(char),
@@ -11,21 +14,11 @@ pub enum WebEvent {
 /// https://doc.rust-lang.org/rust-by-example/custom_types/enum.html
 pub fn enums(event: WebEvent) -> String {
     match event {
-        WebEvent::Click { x, y } => format!("clicked at x={}, y={}.", x, y),
-        WebEvent::KeyPress(c) => return format!("pressed '{}'.", c),
-        WebEvent::PageLoad => return String::from("page loaded"),
-        WebEvent::PageUnload => return String::from("page unloaded"),
-        WebEvent::Paste(s) => return format!("pasted \"{}\".", s),
-    }
-}
-
-#[cfg(test)]
-mod enums_tests {
-    use super::*;
-
-    #[test]
-    fn it_works() {
-        assert_eq!(enums(WebEvent::PageLoad), "page loaded");
+        WebEvent::Click { x, y } => format!("clicked at x={x}, y={y}."),
+        WebEvent::KeyPress(c) => format!("pressed '{c}'."),
+        WebEvent::PageLoad => String::from("page loaded"),
+        WebEvent::PageUnload => String::from("page unloaded"),
+        WebEvent::Paste(s) => format!("pasted \"{s}\"."),
     }
 }
 
@@ -56,5 +49,15 @@ pub fn secret_number() {
                 break;
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod enums_tests {
+    use super::*;
+
+    #[test]
+    fn it_works() {
+        assert_eq!(enums(WebEvent::PageLoad), "page loaded");
     }
 }

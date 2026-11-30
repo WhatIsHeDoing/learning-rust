@@ -107,14 +107,11 @@ async fn main() {
         .and(warp::get())
         .map(|| warp::reply::json(&ApiDoc::openapi()));
 
-    println!("{}", "🚀 Serving from http://127.0.0.1:3030/ - try:");
-    println!("{}", "  ➡️ http://127.0.0.1:3030/bon_appetit/");
-    println!("{}", "  ➡️ http://127.0.0.1:3030/rotate_left/4/");
-    println!("{}", "  ➡️ http://127.0.0.1:3030/staircase/6/");
-    println!(
-        "{}",
-        "  ➡️ http://127.0.0.1:3030/time_conversion/12:40:22AM/"
-    );
+    println!("🚀 Serving from http://127.0.0.1:3030/ - try:");
+    println!("  ➡️ http://127.0.0.1:3030/bon_appetit/");
+    println!("  ➡️ http://127.0.0.1:3030/rotate_left/4/");
+    println!("  ➡️ http://127.0.0.1:3030/staircase/6/");
+    println!("  ➡️ http://127.0.0.1:3030/time_conversion/12:40:22AM/");
 
     let swagger_ui = warp::path("swagger-ui")
         .and(warp::get())

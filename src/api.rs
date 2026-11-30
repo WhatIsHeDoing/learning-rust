@@ -10,8 +10,7 @@ pub fn handlers() -> impl Filter<Extract = (impl Reply,), Error = Rejection> + C
         warp::reply::json(&data_structures::rotate_left(rotation, &[1, 2, 3, 4, 5]))
     });
 
-    let staircase_path =
-        warp::path!("staircase" / i32).map(|levels| problem_solving::staircase(levels));
+    let staircase_path = warp::path!("staircase" / i32).map(problem_solving::staircase);
 
     let time_conversion_path = warp::path!("time_conversion" / String)
         .map(|time: String| problem_solving::time_conversion(&time.to_string()));
