@@ -1,11 +1,14 @@
-use std::{collections::HashMap, cmp::Ordering};
+use std::{cmp::Ordering, collections::HashMap};
 use urlencoding;
 
 pub fn birthday_cake_candles(candles: &[i32]) -> i32 {
     let maybe_max = candles.iter().max();
 
     if let Some(max) = maybe_max {
-        return candles.iter().fold(0, | count, current | if current == max { count + 1 } else { count });
+        return candles.iter().fold(
+            0,
+            |count, current| if current == max { count + 1 } else { count },
+        );
     }
 
     0
@@ -22,7 +25,7 @@ mod birthday_cake_candles_tests {
 }
 
 /// https://www.hackerrank.com/challenges/bon-appetit/
-pub fn bon_appetit(bill: &[i32], k: i32, b: i32)-> String {
+pub fn bon_appetit(bill: &[i32], k: i32, b: i32) -> String {
     let ignore: i32 = bill[k as usize];
     let katies_bill = (bill.iter().sum::<i32>() - ignore) / 2;
 
@@ -138,7 +141,7 @@ pub fn mini_max_sum(arr: &[i32]) -> [i64; 2] {
         let min_sum = sum - i64::from(*max);
         let max_sum = sum - i64::from(*min);
         print!("{} {}", min_sum, max_sum);
-        return [min_sum, max_sum]
+        return [min_sum, max_sum];
     }
 
     [0, 0]
@@ -164,7 +167,7 @@ pub fn plus_minus(arr: &[i32]) -> (String, String, String) {
         match i.cmp(&0) {
             Ordering::Less => negative += 1.0,
             Ordering::Greater => positive += 1.0,
-            Ordering::Equal => zero += 1.0
+            Ordering::Equal => zero += 1.0,
         }
     }
 
@@ -187,7 +190,11 @@ mod plus_minus_tests {
     fn it_works() {
         assert_eq!(
             plus_minus(&[-4, 3, -9, 0, 4, 1]),
-            ("0.500000".to_string(), "0.333333".to_string(), "0.166667".to_string())
+            (
+                "0.500000".to_string(),
+                "0.333333".to_string(),
+                "0.166667".to_string()
+            )
         );
     }
 }
@@ -206,12 +213,10 @@ pub fn sock_merchant(_: i32, ar: &[i32]) -> i32 {
         }
     }
 
-    sock_counts
-        .iter()
-        .fold(
-            0,
-            |agg, (_, value)| if value > &0 { agg + (value / 2) } else { agg }
-        )
+    sock_counts.iter().fold(
+        0,
+        |agg, (_, value)| if value > &0 { agg + (value / 2) } else { agg },
+    )
 }
 
 #[cfg(test)]
@@ -297,7 +302,9 @@ pub fn time_conversion(s: &str) -> String {
     // "12:01:00PM" => ["12", "01", "00PM"]
     let time_parts = decoded.split(":").collect::<Vec<&str>>();
 
-    if let (Some(hour), Some(minute), Some(second_end)) = (time_parts.get(0), time_parts.get(1), time_parts.get(2)) {
+    if let (Some(hour), Some(minute), Some(second_end)) =
+        (time_parts.get(0), time_parts.get(1), time_parts.get(2))
+    {
         // Convert the 12-hour hour to 24 (military...)-hour.
         let mut military_hour = hour.parse::<i32>().unwrap();
 
@@ -312,7 +319,7 @@ pub fn time_conversion(s: &str) -> String {
         seconds.pop();
         seconds.pop();
 
-        return format!("{:0>2}:{}:{}", military_hour, minute, seconds)
+        return format!("{:0>2}:{}:{}", military_hour, minute, seconds);
     }
 
     s.to_string()

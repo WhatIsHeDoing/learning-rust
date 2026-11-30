@@ -1,5 +1,5 @@
-use std::sync::Arc;
 use colored::Colorize;
+use std::sync::Arc;
 
 use warp::{
     http::Uri,
@@ -36,7 +36,10 @@ async fn main() {
     println!();
 
     println!("{}", "Migratory Birds".yellow().bold());
-    println!("{}", problem_solving::migratory_birds(&[1, 2, 3, 4, 5, 4, 3, 2, 1, 3, 4]));
+    println!(
+        "{}",
+        problem_solving::migratory_birds(&[1, 2, 3, 4, 5, 4, 3, 2, 1, 3, 4])
+    );
     println!();
 
     println!("{}", "Min & Max Sum".yellow().bold());
@@ -49,7 +52,10 @@ async fn main() {
     println!();
 
     println!("{}", "Sock Merchant".yellow().bold());
-    println!("{}", problem_solving::sock_merchant(9, &[10, 20, 20, 10, 10, 30, 50, 10, 20]));
+    println!(
+        "{}",
+        problem_solving::sock_merchant(9, &[10, 20, 20, 10, 10, 30, 50, 10, 20])
+    );
     println!();
 
     println!("{}", "Staircase".yellow().bold());
@@ -97,16 +103,18 @@ async fn main() {
     )]
     struct ApiDoc;
 
-    let api_doc =
-        warp::path!("api-doc.json")
-            .and(warp::get())
-            .map(|| warp::reply::json(&ApiDoc::openapi()));
+    let api_doc = warp::path!("api-doc.json")
+        .and(warp::get())
+        .map(|| warp::reply::json(&ApiDoc::openapi()));
 
     println!("{}", "🚀 Serving from http://127.0.0.1:3030/ - try:");
     println!("{}", "  ➡️ http://127.0.0.1:3030/bon_appetit/");
     println!("{}", "  ➡️ http://127.0.0.1:3030/rotate_left/4/");
     println!("{}", "  ➡️ http://127.0.0.1:3030/staircase/6/");
-    println!("{}", "  ➡️ http://127.0.0.1:3030/time_conversion/12:40:22AM/");
+    println!(
+        "{}",
+        "  ➡️ http://127.0.0.1:3030/time_conversion/12:40:22AM/"
+    );
 
     let swagger_ui = warp::path("swagger-ui")
         .and(warp::get())
