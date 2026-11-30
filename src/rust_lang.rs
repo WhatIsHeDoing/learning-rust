@@ -5,7 +5,7 @@ pub enum WebEvent {
     KeyPress(char),
     PageLoad,
     PageUnload,
-    Paste(String)
+    Paste(String),
 }
 
 /// https://doc.rust-lang.org/rust-by-example/custom_types/enum.html
@@ -15,7 +15,7 @@ pub fn enums(event: WebEvent) -> String {
         WebEvent::KeyPress(c) => return format!("pressed '{}'.", c),
         WebEvent::PageLoad => return String::from("page loaded"),
         WebEvent::PageUnload => return String::from("page unloaded"),
-        WebEvent::Paste(s) => return format!("pasted \"{}\".", s)
+        WebEvent::Paste(s) => return format!("pasted \"{}\".", s),
     }
 }
 
