@@ -303,7 +303,7 @@ pub fn time_conversion(s: &str) -> String {
     let time_parts = decoded.split(":").collect::<Vec<&str>>();
 
     if let (Some(hour), Some(minute), Some(second_end)) =
-        (time_parts.get(0), time_parts.get(1), time_parts.get(2))
+        (time_parts.first(), time_parts.get(1), time_parts.get(2))
     {
         // Convert the 12-hour hour to 24 (military...)-hour.
         let mut military_hour = hour.parse::<i32>().unwrap();
