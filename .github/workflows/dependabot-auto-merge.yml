@@ -1,19 +1,41 @@
 name: Dependabot Auto-merge
 
-on:
-    pull_request_target:
+# pull_request, not pull_request_target: the test job runs Dependabot's code, so
+# its token stays read-only, and only the merge job, which runs no code from the
+# pull request, gets write access.
+on: pull_request
 
 permissions:
-    contents: write
-    pull-requests: write
+    contents: read
 
 jobs:
-    auto-merge:
-        if: github.actor == 'dependabot[bot]'
+    test:
+        if: github.event.pull_request.user.login == 'dependabot[bot]'
         runs-on: ubuntu-latest
+        timeout-minutes: 20
 
         steps:
-            - uses: dependabot/fetch-metadata@v3.1.0
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
+              with:
+                  toolchain: stable
+
+            - run: cargo test
+
+    auto-merge:
+        needs: test
+        if: github.event.pull_request.user.login == 'dependabot[bot]'
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: write
+            pull-requests: write
+
+        steps:
+            - uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
               id: metadata
               with:
                   github-token: ${{ secrets.GITHUB_TOKEN }}
